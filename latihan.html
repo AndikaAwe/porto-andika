@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Latihan Andika Wibowo</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+/* ================================
+   GLOBAL RESET & BASE
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #00f5ff;
+  --secondary: #7c3aed;
+  --bg-dark: #0a0a0a;
+  --bg-darker: #050505;
+  --text-main: #ffffff;
+  --text-muted: #a0a0a0;
+  --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top left, #020617, #000000 70%);
+  color: var(--text-main);
+  line-height: 1.7;
+}
+
+/* ================================
+   NAVBAR (UNIFIED STYLE)
+================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 1rem 0;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 245, 255, 0.12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 6%;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* NAV LINKS */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+/* MOBILE BUTTON */
+.menu-toggle {
+  display: none;
+  color: var(--text-main);
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+/* ================================
+   LATIHAN SECTION
+================================ */
+.latihan-section {
+  min-height: 100vh;
+  padding: 8rem 6% 4rem;
+  background: linear-gradient(135deg, #020617, #000000, #020617);
+}
+
+/* ================================
+   HEADER
+================================ */
+.latihan-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.latihan-header h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.latihan-header p {
+  max-width: 720px;
+  margin: 1rem auto 0;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+/* ================================
+   PROGRESS CARD
+================================ */
+.progress-card {
+  max-width: 900px;
+  margin: 0 auto 4rem;
+  padding: 2rem;
+  border-radius: 18px;
+  background: rgba(26, 26, 26, 0.85);
+  border: 1px solid rgba(0, 245, 255, 0.12);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.progress-text h3 {
+  font-size: 1.4rem;
+}
+
+.progress-text p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.progress-stats {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ================================
+   PROGRESS BAR
+================================ */
+.progress-bar-container {
+  margin-top: 1.5rem;
+  width: 100%;
+  height: 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 20px;
+  background: var(--gradient);
+  transition: width 1s ease;
+}
+
+/* ================================
+   GRID
+================================ */
+.latihan-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+/* ================================
+   CARD
+================================ */
+.latihan-card {
+  background: #1a1a1a;
+  border-radius: 18px;
+  padding: 2rem;
+  border: 1px solid rgba(0, 245, 255, 0.1);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  transition: all 0.35s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.latihan-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--primary);
+  box-shadow: 0 30px 60px rgba(0, 245, 255, 0.25);
+}
+
+/* ================================
+   CARD CONTENT
+================================ */
+.category-badge {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: 6px;
+  background: rgba(0, 245, 255, 0.15);
+  color: var(--primary);
+  margin-bottom: 0.8rem;
+}
+
+.card-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.card-description {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* ================================
+   CARD FOOTER
+================================ */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1rem;
+}
+
+.meta-item {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 0.4rem;
+}
+
+.view-link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--primary);
+  display: flex;
+  gap: 0.4rem;
+}
+
+.view-link:hover {
+  color: #7dd3fc;
+}
+
+/* ================================
+   RESPONSIVE NAVIGATION
+================================ */
+@media (max-width: 768px) {
+  .nav-links {
+    position: fixed;
+    left: -100%;
+    top: 70px;
+    flex-direction: column;
+    background: var(--bg-dark);
+    width: 100%;
+    padding: 2rem;
+    transition: left 0.3s ease;
+    border-top: 1px solid rgba(0, 245, 255, 0.12);
+  }
+
+  .nav-links.show {
+    left: 0;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .latihan-header h1 {
+    font-size: 2.1rem;
+  }
+
+  .stat-number {
+    font-size: 1.6rem;
+  }
+}
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">Andika Wibowo</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="latihan.html">Exercise</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="menu-toggle" id="menuToggle">
+      <i class="fas fa-bars"></i>
+    </div>
+  </nav>
+
+  <!-- Latihan Section -->
+  <section class="latihan-section">
+    <div class="latihan-header">
+      <h1>📚 Daftar Latihan HTML & JavaScript</h1>
+      <p>Dokumentasi lengkap perjalanan pembelajaran web development dari dasar hingga advanced</p>
+    </div>
+
+    <!-- Progress Card -->
+    <div class="progress-card">
+      <div class="progress-info">
+        <div class="progress-text">
+          <h3>Progress Pembelajaran</h3>
+          <p>Total latihan yang telah diselesaikan</p>
+        </div>
+        <div class="progress-stats">
+          <div class="stat-item">
+            <span class="stat-number" id="selesaiCount">0</span>
+            <span class="stat-label">Selesai</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="totalCount">0</span>
+            <span class="stat-label">Total</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="percentageCount">0%</span>
+            <span class="stat-label">Progress</span>
+          </div>
+        </div>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progressBar" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Latihan Grid -->
+    <div class="latihan-grid" id="latihanGrid"></div>
+  </section>
+
+  <script src="assets/js/latihan-data.js"></script>
+  <script>
+    // Navbar Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+    });
+
+    // Render Progress
+    function renderProgress() {
+      const progress = calculateOverallProgress();
+      document.getElementById('selesaiCount').textContent = progress.selesai;
+      document.getElementById('totalCount').textContent = progress.total;
+      document.getElementById('percentageCount').textContent = progress.percentage + '%';
+      
+      setTimeout(() => {
+        document.getElementById('progressBar').style.width = progress.percentage + '%';
+      }, 200);
+    }
+
+    // Gradients dan Icons untuk setiap card
+    const cardStyles = [
+      { gradient: 'from-orange-500/20 to-red-400/20', iconClass: 'fa-brands fa-html5', iconColor: 'text-orange-400' },
+      { gradient: 'from-blue-500/20 to-indigo-400/20', iconClass: 'fa-solid fa-font', iconColor: 'text-blue-400' },
+      { gradient: 'from-purple-500/20 to-pink-400/20', iconClass: 'fa-solid fa-video', iconColor: 'text-purple-400' },
+      { gradient: 'from-green-500/20 to-emerald-400/20', iconClass: 'fa-solid fa-link', iconColor: 'text-green-400' },
+      { gradient: 'from-yellow-500/20 to-orange-400/20', iconClass: 'fa-solid fa-list', iconColor: 'text-yellow-400' },
+      { gradient: 'from-cyan-500/20 to-blue-400/20', iconClass: 'fa-solid fa-table', iconColor: 'text-cyan-400' },
+      { gradient: 'from-red-500/20 to-pink-400/20', iconClass: 'fa-solid fa-file-lines', iconColor: 'text-red-400' },
+      { gradient: 'from-indigo-500/20 to-purple-400/20', iconClass: 'fa-solid fa-border-all', iconColor: 'text-indigo-400' },
+      { gradient: 'from-teal-500/20 to-cyan-400/20', iconClass: 'fa-solid fa-window-maximize', iconColor: 'text-teal-400' },
+      { gradient: 'from-pink-500/20 to-rose-400/20', iconClass: 'fa-brands fa-css3-alt', iconColor: 'text-pink-400' },
+      { gradient: 'from-violet-500/20 to-purple-400/20', iconClass: 'fa-solid fa-palette', iconColor: 'text-violet-400' },
+      { gradient: 'from-amber-500/20 to-yellow-400/20', iconClass: 'fa-solid fa-square', iconColor: 'text-amber-400' },
+      { gradient: 'from-yellow-500/20 to-amber-400/20', iconClass: 'fa-brands fa-js', iconColor: 'text-yellow-400' },
+      { gradient: 'from-emerald-500/20 to-green-400/20', iconClass: 'fa-solid fa-comment-dots', iconColor: 'text-emerald-400' },
+      { gradient: 'from-sky-500/20 to-blue-400/20', iconClass: 'fa-solid fa-calculator', iconColor: 'text-sky-400' },
+      { gradient: 'from-fuchsia-500/20 to-pink-400/20', iconClass: 'fa-solid fa-repeat', iconColor: 'text-fuchsia-400' },
+      { gradient: 'from-lime-500/20 to-green-400/20', iconClass: 'fa-solid fa-layer-group', iconColor: 'text-lime-400' }
+    ];
+
+    // Render Latihan Cards
+    function renderLatihanCards() {
+      const latihanGrid = document.getElementById('latihanGrid');
+      const allLatihan = getAllLatihan();
+      
+      latihanGrid.innerHTML = '';
+      
+      allLatihan.forEach((latihan, index) => {
+        const card = document.createElement('a');
+        card.href = `sublatihan.html?id=${latihan.id}`;
+        card.className = 'latihan-card';
+        
+        const selesai = latihan.subLatihan.filter(sub => sub.status === 'selesai').length;
+        const style = cardStyles[index % cardStyles.length];
+        
+        card.innerHTML = `
+          <div class="w-full h-40 bg-gradient-to-br ${style.gradient} rounded-lg mb-4 grid place-items-center">
+            <i class="${style.iconClass} text-6xl ${style.iconColor}"></i>
+          </div>
+          <div class="mb-3">
+            <span class="category-badge">Pemrograman Web 1</span>
+          </div>
+          <h3 class="card-title">${latihan.title}</h3>
+          <p class="card-description">${latihan.description}</p>
+          <div class="card-footer">
+            <span class="meta-item">
+              <i class="far fa-calendar"></i>
+              Minggu ${latihan.minggu}
+            </span>
+            <span class="view-link">
+              Lihat Detail <i class="fas fa-arrow-right"></i>
+            </span>
+          </div>
+        `;
+        
+        latihanGrid.appendChild(card);
+      });
+    }
+
+    // Initialize
+    renderProgress();
+    renderLatihanCards();
+  </script>
+</body>
+</html>
